@@ -53,7 +53,7 @@
     });
   }
 
-  function unlockApp() {
+  function unlockApp(offerBiometric) {
     clearLockout();
     setLockoutLevel(0);
     document.querySelector('.backdrop').style.display = '';
@@ -71,7 +71,53 @@
         var w = container.children[0].offsetWidth;
         container.style.setProperty('--dur', (w / 30) + 's');
       }
+      if (offerBiometric && !localStorage.getItem('bio_cred')) {
+        registerBiometric();
+      }
     }, 400);
+  }
+
+  // --- Биометрия (Face ID / Touch ID) ---
+  function biometricAvailable() {
+    return window.PublicKeyCredential && PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable
+      ? PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()
+      : Promise.resolve(false);
+  }
+
+  function registerBiometric() {
+    biometricAvailable().then(function (ok) {
+      if (!ok) return;
+      var userId = crypto.getRandomValues(new Uint8Array(16));
+      navigator.credentials.create({
+        publicKey: {
+          challenge: crypto.getRandomValues(new Uint8Array(32)),
+          rp: { name: location.hostname, id: location.hostname },
+          user: { id: userId, name: 'user', displayName: 'User' },
+          pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+          authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+          timeout: 60000
+        }
+      }).then(function (cred) {
+        var rawId = btoa(String.fromCharCode.apply(null, new Uint8Array(cred.rawId)));
+        localStorage.setItem('bio_cred', rawId);
+      }).catch(function () {});
+    });
+  }
+
+  function authBiometric() {
+    var stored = localStorage.getItem('bio_cred');
+    if (!stored) return;
+    var rawId = Uint8Array.from(atob(stored), function (c) { return c.charCodeAt(0); });
+    navigator.credentials.get({
+      publicKey: {
+        challenge: crypto.getRandomValues(new Uint8Array(32)),
+        allowCredentials: [{ type: 'public-key', id: rawId.buffer, transports: ['internal'] }],
+        userVerification: 'required',
+        timeout: 60000
+      }
+    }).then(function () {
+      unlockApp(false);
+    }).catch(function () {});
   }
 
   function lockOut() {
@@ -126,7 +172,7 @@
       if (locked) return;
       var key = btn.dataset.key;
       if (key === 'face') {
-        unlockApp();
+        authBiometric();
         return;
       }
       if (key === 'delete') {
@@ -142,7 +188,7 @@
         setTimeout(function () {
           hashPin(entered).then(function (hash) {
             if (hash === PIN_HASH) {
-              unlockApp();
+              unlockApp(true);
             } else {
               var att = getAttempts() + 1;
               setAttempts(att);
