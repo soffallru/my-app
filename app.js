@@ -66,11 +66,17 @@
     pinScreen.classList.add('fade-out');
     setTimeout(function () {
       pinScreen.hidden = true;
-      var container = document.querySelector('.marquee');
-      if (container && container.children.length >= 2) {
-        var w = container.children[0].offsetWidth;
-        container.style.setProperty('--dur', (w / 30) + 's');
+      function recalcMarquee() {
+        var container = document.querySelector('.marquee');
+        if (container && container.children.length >= 2) {
+          var w = container.children[0].offsetWidth;
+          if (w > 0) {
+            container.style.setProperty('--dur', (w / 30) + 's');
+          }
+        }
       }
+      recalcMarquee();
+      setTimeout(recalcMarquee, 500);
       if (offerBiometric && !localStorage.getItem('bio_cred')) {
         registerBiometric();
       }
