@@ -7,7 +7,7 @@
   --bg: #e0dcc9;
   --ink: #0b0b09;
   --top: calc(env(safe-area-inset-top) + 16px);
-  --notify-height: 36px;
+  --notify-height: 31px;
   --bar-height: 63px;
   --bar-bottom: max(20px, calc(env(safe-area-inset-bottom) - 14px));
 }
@@ -191,15 +191,15 @@ html, body {
   right: 18px;
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 11px;
   height: var(--notify-height);
-  padding: 0 17px 0 14px;
+  padding: 0 14px 0 12px;
   border: 0;
   border-radius: 999px;
   background: #fff;
   box-shadow: 0 4px 20px rgb(60 55 35 / .15);
   color: var(--ink);
-  font: 400 15px/1 'e-Ukraine', -apple-system, system-ui, Roboto, sans-serif;
+  font: 400 13px/1 'e-Ukraine', -apple-system, system-ui, Roboto, sans-serif;
   white-space: nowrap;
   cursor: pointer;
   touch-action: manipulation;
@@ -212,8 +212,8 @@ html, body {
 .notify:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 .notify svg {
-  width: 18px;
-  height: 21px;
+  width: 15px;
+  height: 18px;
   fill: currentColor;
 }
 .notify-emblem {
