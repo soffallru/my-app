@@ -383,7 +383,7 @@ main { position: relative; z-index: 1; min-height: 100%; }
   background: rgb(108 76 27);
   color: rgb(250 244 240);
   font-size: 12.8px;
-  font-weight: 400;
+  font-weight: 450;
   line-height: 25px;
   white-space: nowrap;
 }
