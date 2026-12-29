@@ -71,7 +71,7 @@
         if (container && container.children.length >= 2) {
           var w = container.children[0].offsetWidth;
           if (w > 0) {
-            container.style.setProperty('--dur', (w / 30) + 's');
+            container.style.setProperty('--dur', (w / 38) + 's');
           }
         }
       }
@@ -295,9 +295,8 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 // Бегущая строка — время фиксируется при открытии страницы
 (function () {
   const now = new Date();
-  now.setHours(now.getHours() - 2);
-  const hh = String(now.getHours()).padStart(2, '0');
-  const mm = String(now.getMinutes()).padStart(2, '0');
+  const hh = '07';
+  const mm = '48';
   const dd = String(now.getDate()).padStart(2, '0');
   const mo = String(now.getMonth() + 1).padStart(2, '0');
   const yy = now.getFullYear();
@@ -307,7 +306,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
     var container = document.querySelector('.marquee');
     if (container && container.children.length >= 2) {
       var w = container.children[0].offsetWidth;
-      var speed = 30;
+      var speed = 38;
       container.style.setProperty('--dur', (w / speed) + 's');
     }
   }
