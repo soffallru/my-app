@@ -397,9 +397,6 @@ main { position: relative; z-index: 1; min-height: 100%; }
   0% { transform: translateX(0); }
   100% { transform: translateX(-33.333%); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .marquee { animation: none; }
-}
 
 .card-foot {
   display: flex;
