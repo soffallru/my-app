@@ -382,11 +382,10 @@ main { position: relative; z-index: 1; min-height: 100%; }
   overflow: hidden;
   background: rgb(108 76 27);
   color: rgb(250 244 240);
-  font-size: 13.5px;
+  font-size: 12.8px;
   font-weight: 500;
-  line-height: 28px;
+  line-height: 25px;
   white-space: nowrap;
-  transform: scaleY(1.08);
 }
 .marquee {
   display: flex;
