@@ -411,6 +411,32 @@ main { position: relative; z-index: 1; min-height: 100%; }
 .add { width: 44px; height: 44px; background: #ed8f37; color: #282321; }
 .add svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 4.4; }
 
+/* ---------- Bottom sheet ---------- */
+.sheet-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(0,0,0,.45);
+  display: flex; align-items: flex-end; justify-content: center;
+  opacity: 0; transition: opacity .25s ease;
+}
+.sheet-overlay.open { opacity: 1; }
+.sheet {
+  width: 100%; max-width: 440px;
+  background: #fff; border-radius: 14px 14px 0 0;
+  padding: 10px 0 calc(24px + env(safe-area-inset-bottom));
+  transform: translateY(100%);
+  transition: transform .3s cubic-bezier(.4,.0,.2,1);
+}
+.sheet-overlay.open .sheet { transform: translateY(0); }
+.sheet-handle {
+  width: 36px; height: 5px; border-radius: 3px;
+  background: #d1d1d6; margin: 0 auto 10px;
+}
+.sheet-item {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px 24px; color: #1c1c1e; font-size: 17px;
+}
+.sheet-item svg { width: 24px; height: 24px; flex: none; color: #3c3c43; }
+
 /* ---------- Нижнее меню ---------- */
 .tabbar {
   position: fixed;

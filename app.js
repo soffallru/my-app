@@ -360,3 +360,32 @@ document.querySelectorAll('.service-item').forEach(function (btn) {
   });
 });
 
+// ---------- Bottom sheet ----------
+(function () {
+  var overlay = document.getElementById('sheetOverlay');
+  var addBtn = document.querySelector('.add');
+  if (!overlay || !addBtn) return;
+
+  function openSheet() {
+    overlay.hidden = false;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        overlay.classList.add('open');
+      });
+    });
+  }
+
+  function closeSheet() {
+    overlay.classList.remove('open');
+    overlay.addEventListener('transitionend', function handler() {
+      overlay.hidden = true;
+      overlay.removeEventListener('transitionend', handler);
+    });
+  }
+
+  addBtn.addEventListener('click', openSheet);
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay) closeSheet();
+  });
+})();
+
