@@ -317,9 +317,9 @@ main { position: relative; z-index: 1; min-height: 100%; }
   padding: 22px 16px 16px;
   color: var(--ink);
 }
-.card-head h1 { font-size: 21px; font-weight: 300; line-height: 1.2; }
+.card-head h1 { font-size: 21px; font-weight: 400; line-height: 1.2; }
 .badge { width: 33px; height: 33px; }
-.badge-emblem { width: 30px; height: auto; flex: none; }
+.badge-emblem { width: 33px; height: auto; flex: none; }
 
 .badge, .photo-add svg {
   flex: none;
@@ -405,7 +405,7 @@ main { position: relative; z-index: 1; min-height: 100%; }
   gap: 12px;
   padding: 30px 16px 16px;
 }
-.status { color: rgb(88 85 70); font-size: 13.5px; font-weight: 400; line-height: 1.3; }
+.status { color: rgb(88 85 70); font-size: 14.2px; font-weight: 400; line-height: 1.3; }
 .name { margin-top: 8px; font-size: 21px; font-weight: 400; line-height: 1.2; text-transform: uppercase; }
 
 .add { width: 44px; height: 44px; background: #ed8f37; color: #282321; }
