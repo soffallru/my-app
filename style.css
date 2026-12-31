@@ -69,8 +69,8 @@ html, body {
   padding: 0 40px;
 }
 .pin-title {
-  font-size: 24px;
-  font-weight: 500;
+  font-size: 28px;
+  font-weight: 700;
   color: var(--ink);
   margin-bottom: 28px;
 }
@@ -99,9 +99,9 @@ html, body {
   height: 76px;
   border: none;
   border-radius: 50%;
-  background: rgba(255,255,255,.7);
+  background: #fff;
   font: inherit;
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 400;
   color: var(--ink);
   cursor: pointer;
@@ -112,17 +112,19 @@ html, body {
   -webkit-tap-highlight-color: transparent;
   transition: background .12s;
 }
-.pin-key:active { background: rgba(255,255,255,.95); }
-.pin-face, .pin-delete { background: none; }
-.pin-face:active, .pin-delete:active { background: rgba(0,0,0,.06); }
+.pin-key:active { background: #e8e4de; }
+.pin-face { background: none; }
+.pin-face:active { background: rgba(0,0,0,.06); }
+.pin-delete { background: #fff; width: 56px; height: 56px; border-radius: 14px; }
+.pin-delete:active { background: #e8e4de; }
 .pin-face svg { width: 36px; height: 36px; }
 .pin-delete svg { width: 28px; height: 28px; }
 .pin-forgot {
   margin-top: 40px;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 400;
   color: var(--ink);
-  opacity: .6;
+  opacity: .75;
   cursor: pointer;
 }
 .reset-screen {
