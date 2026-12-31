@@ -202,7 +202,7 @@
   <div class="sheet-overlay" id="sheetOverlay" hidden>
     <div class="sheet">
       <div class="sheet-handle"></div>
-      <div class="sheet-item">
+      <div class="sheet-item" id="sheetView">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/></svg>
         <span>Переглянути документ</span>
       </div>
@@ -213,6 +213,78 @@
       <div class="sheet-item">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 12A9.5 9.5 0 1 1 17 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 1v4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>Оновити документ</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-overlay" id="detailOverlay" hidden>
+    <div class="detail-page">
+      <div class="detail-handle"></div>
+      <header class="detail-head">
+        <h1>Резерв ID</h1>
+        <img src="emblem-dark.png" alt="" aria-hidden="true">
+      </header>
+
+      <div class="detail-scroll">
+        <div class="detail-card">
+          <p class="detail-name">РОМАШОВ<br>ДМИТРО<br>ВІТАЛІЙОВИЧ</p>
+          <p class="detail-status">Військовозобов'язаний</p>
+          <div class="detail-photo-row">
+            <img src="photo2.png" alt="" class="detail-photo">
+            <div>
+              <p class="detail-label">Дата народження:</p>
+              <p class="detail-val">02.09.1994</p>
+              <p class="detail-label" style="margin-top:14px">РНОКПП:</p>
+              <p class="detail-val">3457802910</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-row"><span class="detail-label">Відстрочка до:</span><span class="detail-val">11.03.2027</span></div>
+        </div>
+
+        <div class="detail-card">
+          <p class="detail-label">Тип відстрочки:</p>
+          <p class="detail-val">бронювання</p>
+        </div>
+
+        <div class="detail-card">
+          <p class="detail-label">ТЦК та СП:</p>
+          <p class="detail-val">Пересипський районний у місті Одесі територіальний центр комплектування та соціальної підтримки</p>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-row"><span class="detail-label">Звання:</span><span class="detail-val">Солдат</span></div>
+          <hr class="detail-hr">
+          <div class="detail-row"><span class="detail-label">ВОС:</span><span class="detail-val">999097</span></div>
+          <p class="detail-text">Потребує проходження базової загальновійськової підготовки,Солдат резерву</p>
+          <hr class="detail-hr">
+          <p class="detail-label">Категорія обліку:</p>
+          <p class="detail-val">Військовозобов'язаний</p>
+          <hr class="detail-hr">
+          <p class="detail-label">Номер в реєстрі Оберіг:</p>
+          <p class="detail-val">100420230640324900053</p>
+        </div>
+
+        <div class="detail-card">
+          <p class="detail-label">Телефон:</p>
+          <p class="detail-val">+380 93 339 9777</p>
+          <hr class="detail-hr">
+          <p class="detail-label">Email:</p>
+          <p class="detail-val">DIKMOON@MAIL.RU</p>
+          <hr class="detail-hr">
+          <p class="detail-label">Адреса проживання:</p>
+          <p class="detail-val">Україна, Одеська область, м Одеса, Марсельська, б. 24, кв. 97</p>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-check">
+            <svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#34c759"/><path d="M6 11.5l3 3 7-7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="detail-val">Дані оновлено вчасно</span>
+          </div>
+          <div class="detail-row" style="margin-top:12px"><span class="detail-label">Дата останнього<br>уточнення даних:</span><span class="detail-val">14.07.2024</span></div>
+        </div>
       </div>
     </div>
   </div>

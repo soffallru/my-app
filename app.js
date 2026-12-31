@@ -387,5 +387,30 @@ document.querySelectorAll('.service-item').forEach(function (btn) {
   overlay.addEventListener('click', function (e) {
     if (e.target === overlay) closeSheet();
   });
+
+  // Detail overlay
+  var detailOverlay = document.getElementById('detailOverlay');
+  var viewBtn = document.getElementById('sheetView');
+  if (detailOverlay && viewBtn) {
+    viewBtn.addEventListener('click', function () {
+      closeSheet();
+      setTimeout(function () {
+        detailOverlay.hidden = false;
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            detailOverlay.classList.add('open');
+          });
+        });
+      }, 300);
+    });
+    detailOverlay.querySelector('.detail-handle').addEventListener('click', function () {
+      detailOverlay.classList.remove('open');
+      detailOverlay.addEventListener('transitionend', function h() {
+        detailOverlay.hidden = true;
+        detailOverlay.scrollTop = 0;
+        detailOverlay.removeEventListener('transitionend', h);
+      });
+    });
+  }
 })();
 
