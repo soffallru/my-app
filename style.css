@@ -113,9 +113,8 @@ html, body {
   transition: background .12s;
 }
 .pin-key:active { background: #e8e4de; }
-.pin-face { background: none; }
-.pin-face:active { background: rgba(0,0,0,.06); }
-.pin-delete { background: #fff; width: 56px; height: 56px; border-radius: 14px; }
+.pin-face { visibility: hidden; }
+.pin-delete { background: #fff; width: 48px; height: 48px; border-radius: 12px; }
 .pin-delete:active { background: #e8e4de; }
 .pin-face svg { width: 36px; height: 36px; }
 .pin-delete svg { width: 28px; height: 28px; }
